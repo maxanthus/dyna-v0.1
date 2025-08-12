@@ -56,6 +56,7 @@ const createCspHeader = (isEmbed = false) => {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
+  output: 'standalone', // Enable standalone output for Docker
   sassOptions: {
     includePaths: [path.join(__dirname, 'styles')],
     silenceDeprecations: ['legacy-js-api']
@@ -65,7 +66,23 @@ const nextConfig = {
     instrumentationHook: false,
     serverActions: {
       bodySizeLimit: '2mb'
+    },
+    // Enable standalone mode features
+    outputFileTracingRoot: path.join(__dirname, '../'),
+    outputFileTracingExcludes: {
+      '*': [
+        'node_modules/@swc/core-linux-x64-gnu',
+        'node_modules/@swc/core-linux-x64-musl',
+        'node_modules/@esbuild/linux-x64'
+      ]
     }
+  },
+  // Enable static optimization
+  trailingSlash: false,
+  // Optimize images
+  images: {
+    domains: ['localhost', '127.0.0.1'],
+    unoptimized: process.env.NODE_ENV === 'development'
   },
   async headers() {
     return [
@@ -86,6 +103,15 @@ const nextConfig = {
             value: createCspHeader(true)
           }
         ]
+      }
+    ];
+  },
+  // Add health check endpoint
+  async rewrites() {
+    return [
+      {
+        source: '/api/health',
+        destination: '/api/health/route'
       }
     ];
   }

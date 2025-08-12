@@ -1,37 +1,106 @@
-![Buster GitHub Banner](/assets/buster_banner.png)
+# Dyna Web
 
-<div align="center"><h1>The Buster Platform</h1></div>
-<div align="center"><h4>Build reliable AI data analysts</h4></div>
+Dyna Web is a modern, responsive web application for AI-powered data analytics. Built with Next.js, React, and TypeScript, it provides an intuitive interface for data exploration and visualization.
 
-<div align="center">
-   <div>
-      <h3>
-         <a href="https://www.buster.so/get-started">
-            <strong>Sign up</strong>
-         </a>
-      </h3>
-   </div>
+## Features
 
-   <div>
-      <a href="https://github.com/buster-so/warehouse/blob/main/LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-red.svg?style=flat-square" ></a>
-      <a href="https://www.ycombinator.com/companies/buster"><img src="https://img.shields.io/badge/Y%20Combinator-W24-orange?style=flat-square" alt="Y Combinator W24"></a>
-   </div>
-</div>
-</br>
+- 🚀 **Modern Tech Stack**: Built with Next.js 14, React 18, and TypeScript
+- 🎨 **Beautiful UI**: Custom design system with Tailwind CSS and Radix UI
+- 📊 **Data Visualization**: Interactive charts and dashboards
+- 🔐 **Authentication**: Supabase-powered authentication
+- 📱 **Responsive**: Works seamlessly on desktop and mobile
+- ⚡ **Fast**: Optimized for performance with Next.js App Router
 
-## What is Buster?
+## Quick Start
 
-![Buster Dashboard](/assets/buster_screenshot.jpeg)
+1. **Install dependencies**
+   ```bash
+   cd web
+   npm install
+   ```
 
-Buster is an open-source platform for deploying AI data analysts - empowering everyone at your company to explore data on their own.
+2. **Set up environment variables**
+   ```bash
+   cp .env.example .env.local
+   ```
+   
+   Edit `.env.local` and configure your environment variables:
+   - `NEXT_PUBLIC_SUPABASE_URL`: Your Supabase project URL
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Your Supabase anonymous key
+   - `NEXT_PUBLIC_API_URL`: Your API service URL (optional for standalone mode)
 
-## Support and feedback
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
 
-You can contact us through either:
+4. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
-- [Github Discussions](https://github.com/orgs/buster-so/discussions)
-- Email us at founders at buster dot com
+## Standalone Mode
+
+Dyna Web can run in standalone mode without requiring the full Buster API service. In this mode:
+
+- Authentication is handled by Supabase
+- Data storage uses Supabase database
+- Some advanced features may require the API service
+
+### Standalone Configuration
+
+Set these environment variables for standalone mode:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+NEXT_PUBLIC_APP_NAME=Dyna Web
+NODE_ENV=development
+```
+
+## Docker Deployment
+
+```bash
+# Build and run with Docker Compose
+docker-compose up --build
+
+# Or build and run manually
+docker build -t dyna-web .
+docker run -p 3000:3000 dyna-web
+```
+
+## Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run test` - Run tests
+- `npm run storybook` - Start Storybook
+
+## Project Structure
+
+```
+web/
+├── src/
+│   ├── app/                 # Next.js App Router pages
+│   ├── components/          # Reusable UI components
+│   ├── context/            # React context providers
+│   ├── hooks/              # Custom React hooks
+│   ├── lib/                # Utility functions
+│   ├── api/                # API integration
+│   └── styles/             # Global styles and Tailwind config
+├── public/                 # Static assets
+├── scripts/                # Build and deployment scripts
+└── assets/                 # Project assets
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
 
 ## License
 
-This repository is MIT licensed, except for the `ee` folders. See [LICENSE](LICENSE) for more details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

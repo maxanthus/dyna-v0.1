@@ -1,7 +1,8 @@
 {
-  "name": "web",
-  "version": "0.1.1",
+  "name": "dyna-web",
+  "version": "0.1.0",
   "private": true,
+  "description": "Dyna Web - AI Data Analytics Platform Frontend",
   "scripts": {
     "dev": "next dev --turbo",
     "build": "next build",
