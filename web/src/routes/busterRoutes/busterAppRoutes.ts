@@ -1,4 +1,4 @@
-import { DashboardFileViewSecondary, MetricFileViewSecondary } from '@/layouts/ChatLayout';
+import type { DashboardFileViewSecondary, MetricFileViewSecondary } from '@/layouts/ChatLayout';
 
 export enum BusterAppRoutes {
   APP_HOME = '/app/home',
@@ -42,7 +42,8 @@ export enum BusterAppRoutes {
   APP_CHAT_ID_TERM_ID = '/app/chats/:chatId/term/:termId',
   APP_CHAT_ID_VALUE_ID = '/app/chats/:chatId/value/:valueId',
   APP_VALUE_ID = '/app/value/:valueId',
-  NEW_USER = '/app/new-user'
+  NEW_USER = '/app/new-user',
+  APP_DEMO_COMPANY_KPIS = '/app/demo/company-kpis'
 }
 
 export type BusterAppRoutesWithArgs = {
@@ -198,4 +199,5 @@ export type BusterAppRoutesWithArgs = {
     valueId: string;
   };
   [BusterAppRoutes.APP_VALUE_ID]: { route: BusterAppRoutes.APP_VALUE_ID; valueId: string };
+  [BusterAppRoutes.APP_DEMO_COMPANY_KPIS]: { route: BusterAppRoutes.APP_DEMO_COMPANY_KPIS };
 };

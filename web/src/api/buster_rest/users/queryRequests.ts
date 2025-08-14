@@ -24,7 +24,7 @@ export const useGetMyUserInfo = () => {
   return useQuery({
     ...queryKeys.userGetUserMyself,
     queryFn: getMyUserInfo,
-    enabled: false //This is a server only query
+    enabled: true // Enable client-side access to pre-fetched data
   });
 };
 

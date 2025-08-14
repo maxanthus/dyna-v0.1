@@ -41,6 +41,7 @@ export const AppLayout: React.FC<
       leftPanelMinSize={'190px'}
       leftPanelMaxSize={'300px'}
       hideSplitter={true}
+      initialReady={true}
       leftChildren={sidebar}
       rightChildren={PageContent}
     />

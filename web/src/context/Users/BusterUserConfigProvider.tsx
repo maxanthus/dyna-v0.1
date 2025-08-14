@@ -14,11 +14,13 @@ export const useUserConfigProvider = () => {
   const userTeams = userResponse?.teams || [];
   const userOrganizations = userResponse?.organizations?.[0];
   const userRole = userOrganizations?.role;
-  const isUserRegistered =
-    !!userResponse &&
-    !!userResponse?.organizations?.[0]?.id &&
-    !!userResponse?.user?.name &&
-    !isAnonymousUser;
+  // In mock mode, force user to be registered for development
+  const isUserRegistered = process.env.NEXT_PUBLIC_USE_MOCK === 'true' 
+    ? true 
+    : !!userResponse &&
+      !!userResponse?.organizations?.[0]?.id &&
+      !!userResponse?.user?.name &&
+      !isAnonymousUser;
 
   const isAdmin = checkIfUserIsAdmin(userResponse);
 

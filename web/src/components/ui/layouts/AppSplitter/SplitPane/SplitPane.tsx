@@ -72,7 +72,8 @@ const SplitPane = ({
     [split]
   );
 
-  const wrapSize: number = wrapperRect[sizeName] ?? 0;
+  // Ensure we have a valid wrapSize - if ResizeObserver hasn't fired yet, use a fallback
+  const wrapSize: number = wrapperRect[sizeName] ?? (split === 'vertical' ? 1200 : 800);
 
   // Get limit sizes via children
   const paneLimitSizes = useMemo(

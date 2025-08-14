@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Sidebar } from '@/components/ui/sidebar/Sidebar';
 import { BusterLogoWithText } from '@/assets/svg/BusterLogoWithText';
 import { BusterRoutes, createBusterRoute } from '@/routes';
 import type { ISidebarGroup, ISidebarList, SidebarProps } from '@/components/ui/sidebar';
-import { BookOpen4, Flag, Gear, House4, Table, UnorderedList2, Plus } from '@/components/ui/icons';
+import { Flag, Gear, House4, Table, UnorderedList2, Plus, ChartActivity } from '@/components/ui/icons';
 import { PencilSquareIcon } from '@/components/ui/icons/customIcons/Pencil_Square';
 import { ASSET_ICONS, assetTypeToIcon, assetTypeToRoute } from '../config/assetIcons';
 import type { BusterUserFavorite } from '@/api/asset_interfaces/users';
@@ -68,6 +68,19 @@ const yourStuff: ISidebarGroup = {
       icon: <ASSET_ICONS.collections />,
       route: BusterRoutes.APP_COLLECTIONS,
       id: BusterRoutes.APP_COLLECTIONS
+    }
+  ]
+};
+
+const demoGroup: ISidebarGroup = {
+  label: 'Demo',
+  id: 'demo',
+  items: [
+    {
+      label: 'Company KPIs',
+      icon: <ChartActivity />,
+      route: BusterRoutes.APP_DEMO_COMPANY_KPIS,
+      id: BusterRoutes.APP_DEMO_COMPANY_KPIS
     }
   ]
 };
@@ -147,6 +160,7 @@ export const SidebarPrimary = React.memo(() => {
     }
 
     items.push(yourStuff);
+    items.push(demoGroup);
 
     if (favorites && favorites.length > 0) {
       items.push(favoritesDropdown(favorites, { deleteUserFavorite, onFavoritesReorder }));
@@ -155,7 +169,7 @@ export const SidebarPrimary = React.memo(() => {
     items.push(tryGroup(onToggleInviteModal, () => onOpenContactSupportModal('feedback'), isAdmin));
 
     return items;
-  }, [isAdmin, isUserRegistered, favorites, currentParentRoute, onFavoritesReorder]);
+  }, [isAdmin, isUserRegistered, favorites, deleteUserFavorite, onFavoritesReorder, onToggleInviteModal, onOpenContactSupportModal]);
 
   const onCloseSupportModal = useMemoizedFn(() => onOpenContactSupportModal(false));
 
